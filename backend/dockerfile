@@ -1,0 +1,17 @@
+# Base image
+FROM python:3.9
+
+WORKDIR /app
+
+# Install dependencies from requirements.txt
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the rest of the application
+WORKDIR /app
+COPY . /app
+
+# Expose the port the app runs on
+# Start Uvicorn server with reload
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
